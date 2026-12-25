@@ -29,3 +29,19 @@ def build_passing_log(pbp):
     agged_season_passing["attempts"] = agged_season_passing["attempts"] - agged_season_passing["sacks"]
 
     return agged_season_passing    
+
+def build_player_log(pbp):
+    rush_log = build_rushing_log(pbp)
+    receiver_log = build_receiving_log(pbp)
+    pass_log = build_passing_log(pbp)
+
+    rushers = rush_log.rename(columns = {"rusher_player_id": "player_id"})
+    passers = pass_log.rename(columns = {"passer_player_id": "player_id"})
+    receivers = receiver_log.rename(columns = {"receiver_player_id": "player_id"})
+
+    keys = ["player_id", "player", "season", "week", "game_id"]
+    merged = rushers.merge(receivers, on=keys, how="outer")
+    final = merged.merge(passers, on=keys, how="outer").fillna(0)
+
+    return final
+
