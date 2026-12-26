@@ -31,5 +31,9 @@ def load_games(seasons):
 
     regular["margin"] = regular["home_score"] - regular["away_score"]
     regular["total"] = regular["home_score"] + regular["away_score"]
-    
+
+    moved_teams = {"OAK": "LV", "SD": "LAC"}
+    regular["home_team"] = regular["home_team"].replace(moved_teams)
+    regular["away_team"] = regular["away_team"].replace(moved_teams)
+
     return regular
