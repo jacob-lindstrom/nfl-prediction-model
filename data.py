@@ -8,8 +8,15 @@ update_config(
     cache_duration=86400,
 )
 
+columns = ["season", "week", "game_id", "season_type", "rusher_player_id",
+           "receiver_player_id", "passer_player_id", "rusher_player_name",
+           "passer_player_name", "receiver_player_name", "rushing_yards", 
+           "receiving_yards", "passing_yards", "complete_pass", "pass_attempt",
+           "sack", "posteam", "defteam", "yards_gained"]
+
 def load_play_by_play(seasons):
-    pbp = nfl.load_pbp(seasons)         # 1. load the seasons with nflreadpy
-    pbp_pandas = pbp.to_pandas()   # 2. convert to pandas
-    regular = pbp_pandas[pbp_pandas["season_type"] == "REG"]      # 3. keep only regular season rows
+    pbp = nfl.load_pbp(seasons) 
+    pbp = pbp.select(columns)      
+    pbp_pandas = pbp.to_pandas()  
+    regular = pbp_pandas[pbp_pandas["season_type"] == "REG"]     
     return regular
