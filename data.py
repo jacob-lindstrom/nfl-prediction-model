@@ -28,4 +28,8 @@ def load_games(seasons):
                               "away_score", "spread_line", "total_line"])
     games_pandas = games.to_pandas()
     regular = games_pandas[games_pandas["game_type"] == "REG"]
+
+    regular["margin"] = regular["home_score"] - regular["away_score"]
+    regular["total"] = regular["home_score"] + regular["away_score"]
+    
     return regular

@@ -10,8 +10,6 @@ games = load_games(seasons)
 player_log = build_player_log(pbp)
 features = build_features(player_log)
 
-print(games.shape)
-print(games[["season", "week", "home_team", "away_team",
-             "home_score", "away_score", "spread_line"]].tail(20))
+
 
 
