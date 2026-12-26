@@ -20,3 +20,12 @@ def load_play_by_play(seasons):
     pbp_pandas = pbp.to_pandas()  
     regular = pbp_pandas[pbp_pandas["season_type"] == "REG"]     
     return regular
+
+def load_games(seasons):
+    games = nfl.load_schedules(seasons)
+    games = games.select(["game_id", "season", "week", "game_type",
+                              "home_team", "away_team", "home_score",
+                              "away_score", "spread_line", "total_line"])
+    games_pandas = games.to_pandas()
+    regular = games_pandas[games_pandas["game_type"] == "REG"]
+    return regular
