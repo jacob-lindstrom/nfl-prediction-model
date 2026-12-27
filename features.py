@@ -3,8 +3,8 @@ lastGame = lambda s: s.shift(1)
 lastFiveAvg = lambda s: s.shift(1).rolling(5).mean()
 seasonAvg = lambda s: s.shift(1).expanding().mean()
 
-def add_features(df, stat):
-    grouped = df.groupby(["player_id", "season"])[stat]
+def add_features(df, stat, group_col):
+    grouped = df.groupby([group_col, "season"])[stat]
 
     df[f"prev_3_avg_{stat}"] = grouped.transform(lastThreeAvg)
     df[f"last_game_{stat}"] = grouped.transform(lastGame)
@@ -19,6 +19,15 @@ def build_features(player_log):
              "attempts", "completions", "pass_yds"]
     
     for stat in stats:
-        df = add_features(df, stat)
+        df = add_features(df, stat, "player_id")
+
+    return df
+
+def build_team_features(team_log):
+    df = team_log.sort_values(by=["team", "season", "week"])
+    stats = ["points_for", "points_against", "yards_for", "yards_against"]
+
+    for stat in stats: 
+        df = add_features(df, stat, "team")
 
     return df
