@@ -1,7 +1,7 @@
 from data import load_play_by_play, load_games
 from game_logs import build_player_log
 from team_logs import build_team_log
-from features import build_features, build_team_features
+from features import build_features, build_team_features, build_game_table
 
 seasons = list(range(2016, 2027))   # 2016 through 2026
 
@@ -17,7 +17,11 @@ games = load_games(seasons)
 team_log = build_team_log(games, pbp)
 team_features = build_team_features(team_log)
 
-# check the team features
-print(team_features.shape)
-eagles = team_features[(team_features["team"] == "PHI") & (team_features["season"] == 2024)]
-print(eagles[["week", "points_for", "last_game_points_for", "prev_3_avg_points_for"]])
+# one row per game, with both teams' averages
+game_table = build_game_table(games, team_features)
+
+# check the game table
+print(game_table.shape)
+one_game = game_table[game_table["game_id"] == "2024_12_PHI_LA"]
+print(one_game[["home_team", "away_team", "margin", "total",
+                "home_season_avg_points_for", "away_season_avg_points_for"]])

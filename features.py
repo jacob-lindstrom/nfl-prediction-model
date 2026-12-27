@@ -31,3 +31,25 @@ def build_team_features(team_log):
         df = add_features(df, stat, "team")
 
     return df
+
+def build_game_table(games, team_features):
+    feature_cols = ["season_avg_points_for", "season_avg_points_against",
+                    "season_avg_yards_for", "season_avg_yards_against",
+                    "prev_3_avg_points_for", "prev_3_avg_points_against",
+                    "prev_3_avg_yards_for", "prev_3_avg_yards_against"]
+
+    home = team_features[team_features["is_home"] == 1]
+    home = home[["game_id"] + feature_cols]
+    home = home.add_prefix("home_")
+    home = home.rename(columns={"home_game_id": "game_id"})
+
+    away = team_features[team_features["is_home"] == 0]
+    away = away[["game_id"] + feature_cols]
+    away = away.add_prefix("away_")
+    away = away.rename(columns={"away_game_id": "game_id"})
+
+    result = games.merge(home, on="game_id", how="left")
+    final = result.merge(away, on="game_id", how="left")
+
+    return final
+
