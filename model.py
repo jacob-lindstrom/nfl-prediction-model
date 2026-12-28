@@ -10,12 +10,12 @@ def split_seasons(game_table, feature_cols):
 
     return train, val, test
 
-def train_margin_model(train, val, feature_cols):
+def train_model(train, val, feature_cols, target, line_col):
     X_train = train[feature_cols]
-    y_train = train["margin"]
+    y_train = train[target]
 
     X_val = val[feature_cols]
-    y_val = val["margin"]
+    y_val = val[target]
 
     model = LinearRegression()
     model.fit(X_train, y_train)
@@ -24,9 +24,10 @@ def train_margin_model(train, val, feature_cols):
     model_error = mean_absolute_error(y_val, predictions)
     baseline = [y_train.mean()] * len(y_val)
     baseline_error  = mean_absolute_error(y_val, baseline)
-    spread_error = mean_absolute_error(y_val, val["spread_line"])
+    line_error = mean_absolute_error(y_val, val[line_col])
 
+    print(target)
     print("Model: ", model_error)
     print("Baseline: ", baseline_error)
-    print("Spread: ", spread_error)
+    print("Betting line: ", line_error)
     return model
