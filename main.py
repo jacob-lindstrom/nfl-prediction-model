@@ -2,7 +2,7 @@ from data import load_play_by_play, load_games
 from game_logs import build_player_log
 from team_logs import build_team_log
 from features import build_features, build_team_features, build_game_table
-from model import split_seasons
+from model import split_seasons, train_margin_model
 
 seasons = list(range(2016, 2027))   # 2016 through 2026
 
@@ -30,8 +30,5 @@ for col in game_table.columns:
 # split by season
 train, val, test = split_seasons(game_table, feature_cols)
 
-# check the split
-print(len(feature_cols))
-print(train.shape)
-print(val.shape)
-print(test.shape)
+# train the margin model and print its scores
+margin_model = train_margin_model(train, val, feature_cols)
