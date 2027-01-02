@@ -3,6 +3,7 @@ from game_logs import build_player_log
 from team_logs import build_team_log
 from features import build_features, build_team_features, build_game_table
 from model import split_seasons, train_model
+from predict import game_predictions
 
 seasons = list(range(2016, 2027))   # 2016 through 2026
 
@@ -30,6 +31,12 @@ for col in game_table.columns:
 # split by season
 train, val, test = split_seasons(game_table, feature_cols)
 
-# train the margin model and print its scores
+# train the models and print their scores
 margin_model = train_model(train, val, feature_cols, "margin", "spread_line")
 total_model = train_model(train, val, feature_cols, "total", "total_line")
+
+# predict the upcoming games
+predictions = game_predictions(game_table, feature_cols, margin_model, total_model)
+print(predictions.shape)
+print(predictions[["week", "home_team", "away_team", "spread_line", "margin_predictions",
+                   "total_line", "total_predictions"]].round(1).to_string())
