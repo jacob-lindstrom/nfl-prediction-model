@@ -38,5 +38,5 @@ total_model = train_model(train, val, feature_cols, "total", "total_line")
 # predict the upcoming games
 predictions = game_predictions(game_table, feature_cols, margin_model, total_model)
 print(predictions.shape)
-print(predictions[["week", "home_team", "away_team", "spread_line", "margin_predictions",
-                   "total_line", "total_predictions"]].round(1).to_string())
+print(predictions[["home_team", "away_team", "spread_line", "betting_line",
+                   "margin_predictions", "predicted_line"]].round(1).to_string())
